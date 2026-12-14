@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="SalesReport" pageWidth="595" pageHeight="842" columnWidth="535"
+              leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30"
+              whenNoDataType="NoDataSection">
+
+    <parameter name="DATE_FROM" class="java.sql.Date"/>
+    <parameter name="DATE_TO" class="java.sql.Date"/>
+    <parameter name="PERIOD_TEXT" class="java.lang.String"/>
+    <parameter name="LOGO" class="java.io.InputStream"/>
+
+    <queryString><![CDATA[
+SELECT p.payment_id,
+       CONCAT('B', LPAD(p.payment_id, 4, '0')) AS bill_no,
+       p.order_id,
+       p.method,
+       p.payment_date,
+       COALESCE(c.name, 'Walk-in') AS customer_name,
+       p.amount
+FROM payment p
+JOIN orders o        ON o.order_id = p.order_id
+LEFT JOIN customer c ON c.customer_id = o.customer_id
+WHERE p.status = 'Paid'
+  AND DATE(p.payment_date) BETWEEN $P{DATE_FROM} AND $P{DATE_TO}
+ORDER BY p.payment_date, p.payment_id
+]]></queryString>
+
+    <field name="payment_id" class="java.lang.Integer"/>
+    <field name="bill_no" class="java.lang.String"/>
+    <field name="order_id" class="java.lang.Integer"/>
+    <field name="method" class="java.lang.String"/>
+    <field name="payment_date" class="java.sql.Timestamp"/>
+    <field name="customer_name" class="java.lang.String"/>
+    <field name="amount" class="java.math.BigDecimal"/>
+
+    <variable name="V_COUNT" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{payment_id}]]></variableExpression>
+    </variable>
+    <variable name="V_TOTAL" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{amount}]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal(0)]]></initialValueExpression>
+    </variable>
+    <variable name="V_CASH" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA["Cash".equals($F{method}) ? $F{amount} : new java.math.BigDecimal(0)]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal(0)]]></initialValueExpression>
+    </variable>
+    <variable name="V_CARD" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA["Card".equals($F{method}) ? $F{amount} : new java.math.BigDecimal(0)]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal(0)]]></initialValueExpression>
+    </variable>
+    <variable name="V_BANK" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA["Bank Transfer".equals($F{method}) ? $F{amount} : new java.math.BigDecimal(0)]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal(0)]]></initialValueExpression>
+    </variable>
+
+    <title>
+        <band height="80">
+            <image scaleImage="RetainShape" hAlign="Left" onErrorType="Blank">
+                <reportElement x="0" y="0" width="56" height="56"/>
+                <imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+            </image>
+            <staticText>
+                <reportElement x="66" y="2" width="469" height="26"/>
+                <textElement verticalAlignment="Middle"><font size="20" isBold="true"/></textElement>
+                <text><![CDATA[EVON RESTAURANT]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="66" y="28" width="469" height="18"/>
+                <textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+                <text><![CDATA[Sales Report]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="66" y="46" width="469" height="14"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$P{PERIOD_TEXT}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="68" width="535" height="1"/>
+                <graphicElement><pen lineWidth="1.0"/></graphicElement>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="22">
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#111111" forecolor="#FFFFFF" x="0" y="2" width="60" height="18"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Bill No]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#111111" forecolor="#FFFFFF" x="60" y="2" width="110" height="18"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Date]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#111111" forecolor="#FFFFFF" x="170" y="2" width="50" height="18"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Order]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#111111" forecolor="#FFFFFF" x="220" y="2" width="140" height="18"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Customer]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#111111" forecolor="#FFFFFF" x="360" y="2" width="85" height="18"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Method]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#111111" forecolor="#FFFFFF" x="445" y="2" width="90" height="18"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                <text><![CDATA[Amount (Rs.)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="16">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="60" height="16"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{bill_no}]]></textFieldExpression>
+            </textField>
+            <textField pattern="yyyy-MM-dd HH:mm" isBlankWhenNull="true">
+                <reportElement x="60" y="0" width="110" height="16"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{payment_date}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="170" y="0" width="50" height="16"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA["#" + $F{order_id}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="220" y="0" width="140" height="16"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{customer_name}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="360" y="0" width="85" height="16"/>
+                <box leftPadding="4"/>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{method}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="445" y="0" width="90" height="16"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{amount}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="15" width="535" height="1" forecolor="#DDDDDD"/>
+            </line>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="385" y="4" width="110" height="14"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="499" y="4" width="36" height="14"/>
+                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="120">
+            <line>
+                <reportElement x="0" y="4" width="535" height="1"/>
+                <graphicElement><pen lineWidth="1.0"/></graphicElement>
+            </line>
+
+            <staticText>
+                <reportElement x="285" y="12" width="160" height="14"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <text><![CDATA[Number of bills:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="445" y="12" width="90" height="14"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$V{V_COUNT}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="285" y="28" width="160" height="14"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <text><![CDATA[Cash:]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement x="445" y="28" width="90" height="14"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$V{V_CASH}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="285" y="44" width="160" height="14"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <text><![CDATA[Card:]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement x="445" y="44" width="90" height="14"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$V{V_CARD}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="285" y="60" width="160" height="14"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <text><![CDATA[Bank Transfer:]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement x="445" y="60" width="90" height="14"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$V{V_BANK}]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="285" y="80" width="250" height="1"/>
+            </line>
+            <staticText>
+                <reportElement x="285" y="86" width="160" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[TOTAL SALES (Rs.):]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement x="445" y="86" width="90" height="18"/>
+                <box rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$V{V_TOTAL}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+    <noData>
+        <band height="40">
+            <staticText>
+                <reportElement x="0" y="10" width="535" height="20"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[No paid bills found for the selected dates.]]></text>
+            </staticText>
+        </band>
+    </noData>
+</jasperReport>

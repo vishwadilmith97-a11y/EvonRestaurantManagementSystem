@@ -1,0 +1,552 @@
+/*
+ * Evon Restaurant Management System - black & white theme
+ * Every screen loads this file from its root node (stylesheets="@../css/style.css").
+ */
+
+/* ---------- base ----------
+   Palette: black #111111, dark #262626, grey text #6B6B6B, border #D9D9D9, page #F5F5F5, hover #EDEDED */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: #111111;
+}
+
+.root-pane {
+    -fx-background-color: #F5F5F5;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+    -fx-background-color: #111111;
+}
+
+.brand-title {
+    -fx-font-family: "Cambria", "Georgia", serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.brand-subtitle {
+    -fx-font-family: "Cambria", "Georgia", serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9A9A9A;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #D6D6D6;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 0 0 0 16;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #262626;
+    -fx-text-fill: white;
+}
+
+.nav-button:pressed {
+    -fx-background-color: #333333;
+}
+
+/* the screen that is open right now */
+.nav-button.nav-active,
+.nav-button.nav-active:hover {
+    -fx-background-color: white;
+    -fx-text-fill: #111111;
+}
+
+/* ---------- header and cards ---------- */
+.header-bar {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #D9D9D9 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.card,
+.card-compact,
+.stat-card,
+.chart-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #D9D9D9;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.06), 10, 0, 0, 2);
+}
+
+.card {
+    -fx-padding: 20;
+}
+
+.card-compact {
+    -fx-padding: 12;
+}
+
+.stat-card {
+    -fx-padding: 15px;
+}
+
+.chart-card {
+    -fx-padding: 0;
+}
+
+.card-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.card-subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.stat-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B6B6B;
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.bill-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+}
+
+.bill-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.bill-total {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+/* receipt preview on the billing screen */
+.receipt-title {
+    -fx-font-family: "Cambria", "Georgia", serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.receipt-subtitle {
+    -fx-font-family: "Cambria", "Georgia", serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #555555;
+}
+
+/* ---------- buttons ---------- */
+.btn-primary {
+    -fx-background-color: #111111;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3A3A3A;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: black;
+}
+
+.btn-primary:disabled {
+    -fx-opacity: 0.45;
+}
+
+.btn-secondary {
+    -fx-background-color: white;
+    -fx-text-fill: #111111;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-color: #111111;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #EDEDED;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: #DDDDDD;
+}
+
+.search-button {
+    -fx-background-color: #111111;
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+}
+
+.search-button:hover {
+    -fx-background-color: #3A3A3A;
+}
+
+/* ---------- text inputs ---------- */
+.text-field,
+.password-field,
+.text-area {
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #CFCFCF;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #111111;
+    -fx-prompt-text-fill: #9A9A9A;
+    -fx-padding: 6 10 6 10;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused {
+    -fx-border-color: #111111;
+}
+
+/* ids and totals that the user cannot edit */
+.input-readonly,
+.input-readonly:focused {
+    -fx-background-color: #EFEFEF;
+    -fx-border-color: #D4D4D4;
+    -fx-text-fill: #444444;
+}
+
+.search-field {
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-padding: 0 16 0 16;
+}
+
+/* ---------- combo boxes (also the searchable ones) ---------- */
+.combo-box-base {
+    -fx-background-color: white;
+    -fx-background-radius: 6px;
+    -fx-border-color: #CFCFCF;
+    -fx-border-radius: 6px;
+}
+
+.combo-box-base:focused,
+.combo-box-base:showing {
+    -fx-border-color: #111111;
+}
+
+.combo-box-base .text-field,
+.combo-box-base .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0 0 0 4;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10 0 6;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: #555555;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 12, 0, 0, 4);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-padding: 7 12 7 12;
+    -fx-text-fill: #111111;
+    -fx-background-color: white;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover,
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: #111111;
+    -fx-text-fill: white;
+}
+
+/* ---------- tables ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #D9D9D9;
+    -fx-border-radius: 8px;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #111111;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #111111;
+    -fx-border-color: #3A3A3A;
+    -fx-border-width: 0 1 0 0;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #EEEEEE transparent;
+    -fx-cell-size: 32px;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #FAFAFA;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #EDEDED;
+}
+
+.table-view .table-row-cell:selected,
+.table-view:focused .table-row-cell:selected {
+    -fx-background-color: #111111;
+}
+
+.table-view .table-row-cell:selected .table-cell,
+.table-view .table-row-cell:selected .table-cell .label {
+    -fx-text-fill: white;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #111111;
+    -fx-padding: 0 8 0 8;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #9A9A9A;
+}
+
+/* ---------- scrollbars ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #BDBDBD;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 2;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #8C8C8C;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- tabs (kitchen) ---------- */
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #EDEDED;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 6 22 6 22;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #111111;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #333333;
+    -fx-font-weight: bold;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- radio buttons / check boxes ---------- */
+.radio-button .radio {
+    -fx-background-color: #9A9A9A, white;
+    -fx-background-insets: 0, 1;
+}
+
+.radio-button:selected .radio {
+    -fx-background-color: #111111, white;
+}
+
+.radio-button .dot {
+    -fx-background-color: #111111;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #111111;
+    -fx-border-color: #111111;
+}
+
+.check-box .mark {
+    -fx-background-color: white;
+}
+
+/* ---------- dashboard chart ---------- */
+.chart {
+    -fx-padding: 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: white;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #E6E6E6;
+    -fx-stroke-dash-array: 3 4;
+}
+
+.chart-series-line,
+.default-color0.chart-series-line {
+    -fx-stroke: #111111;
+    -fx-stroke-width: 2.5px;
+}
+
+.axis {
+    -fx-tick-label-fill: #6B6B6B;
+    -fx-tick-label-font-size: 11px;
+}
+
+.axis-label {
+    -fx-text-fill: #6B6B6B;
+}
+
+/* ---------- dialogs (alerts, report period box) ---------- */
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane > .button-bar > .container > .button {
+    -fx-background-color: #111111;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.dialog-pane > .button-bar > .container > .button:cancel-button {
+    -fx-background-color: white;
+    -fx-text-fill: #111111;
+    -fx-border-color: #111111;
+    -fx-border-radius: 6px;
+}
+
+.dialog-pane > .content.label {
+    -fx-font-size: 14px;
+}
+
+.date-picker .text-field {
+    -fx-padding: 4 8 4 8;
+}
+
+/* ---------- login screen ---------- */
+.login-image-pane {
+    -fx-background-color: #111111;
+}
+
+.login-title {
+    -fx-font-family: "Cambria", "Georgia", serif;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.login-subtitle {
+    -fx-font-family: "Cambria", "Georgia", serif;
+    -fx-font-size: 18px;
+    -fx-text-fill: #6B6B6B;
+}
+
+.login-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.login-field,
+.login-field:focused {
+    -fx-font-size: 14px;
+    -fx-padding: 12px;
+}
+
+.login-button {
+    -fx-background-color: #111111;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #3A3A3A;
+}
+
+.login-button:pressed {
+    -fx-background-color: black;
+}
+
+.error-label {
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 13px;
+}
